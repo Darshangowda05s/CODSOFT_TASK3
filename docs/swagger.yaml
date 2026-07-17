@@ -1,0 +1,158 @@
+openapi: 3.0.0
+
+info:
+  title: To-Do List Backend API
+  version: 1.0.0
+  description: REST API for managing tasks.
+
+servers:
+  - url: http://localhost:5000
+
+tags:
+  - name: Tasks
+    description: Task Management APIs
+
+paths:
+  /api/tasks:
+    get:
+      tags:
+        - Tasks
+      summary: Get all tasks
+      description: Retrieve all tasks with optional search and filtering.
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Search tasks by title
+
+        - in: query
+          name: completed
+          schema:
+            type: boolean
+          description: Filter tasks by completion status
+
+      responses:
+        "200":
+          description: Tasks retrieved successfully
+
+    post:
+      tags:
+        - Tasks
+      summary: Create a new task
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              required:
+                - title
+
+              properties:
+                title:
+                  type: string
+                  example: Complete CodSoft Task
+
+                description:
+                  type: string
+                  example: Build the To-Do Backend API
+
+                completed:
+                  type: boolean
+                  example: false
+
+      responses:
+        "201":
+          description: Task created successfully
+
+        "400":
+          description: Validation failed
+
+  /api/tasks/{id}:
+    get:
+      tags:
+        - Tasks
+      summary: Get task by ID
+
+      parameters:
+        - in: path
+          name: id
+          required: true
+
+          schema:
+            type: string
+
+      responses:
+        "200":
+          description: Task retrieved successfully
+
+        "404":
+          description: Task not found
+
+    put:
+      tags:
+        - Tasks
+      summary: Update a task
+
+      parameters:
+        - in: path
+          name: id
+          required: true
+
+          schema:
+            type: string
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+                title:
+                  type: string
+                  example: Updated Task
+
+                description:
+                  type: string
+                  example: Updated description
+
+                completed:
+                  type: boolean
+                  example: true
+
+      responses:
+        "200":
+          description: Task updated successfully
+
+        "400":
+          description: Validation failed
+
+        "404":
+          description: Task not found
+
+    delete:
+      tags:
+        - Tasks
+      summary: Delete a task
+
+      parameters:
+        - in: path
+          name: id
+          required: true
+
+          schema:
+            type: string
+
+      responses:
+        "200":
+          description: Task deleted successfully
+
+        "404":
+          description: Task not found
